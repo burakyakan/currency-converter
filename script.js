@@ -1,3 +1,10 @@
+//TO-DO
+// * Add a feature to store currency values that the user searched and fetched to a variable,
+// so that the user can convert how ever they want without draining the vercel fetch limit.
+// also resets itself every one hour so that the info stays correct all the time, with a 
+// very low rate of error.
+
+
 const baseCurrency = document.getElementById("base");
 const quoteCurrency = document.getElementById("quote");
 const baseAmount = document.getElementById("base-amount");
@@ -12,6 +19,9 @@ const dateAndHour = document.getElementById("date-and-hour");
 
 const lang = document.getElementById("lang");
 const darkModeButton = document.getElementById("dark-mode-btn");
+
+const addToFavsButton = document.getElementsByClassName("add-to-favs-button");
+
 
 let langCode = 'tr-TR';
 let formattedTime = '';
@@ -30,6 +40,7 @@ const translations = {
         sourceCodeLink: "Kaynak Kodu",
         disclaimer: "Sorumluluk Reddi Beyanı",
         currencyDataSource: "Kur Verisi Kaynağı:",
+        addToFavsButton: "Favorilere Ekle",
         try: "Türk Lirası (TRY)",
         usd: "Amerikan Doları (USD)",
         eur: "Euro (EUR)",
@@ -59,6 +70,7 @@ const translations = {
         sourceCodeLink: "Source Code",
         disclaimer: "Disclaimer",
         currencyDataSource: "Currency Data Source:",
+        addToFavsButton: "Add to Favourites",
         try: "Turkish Lira (TRY)",
         usd: "United States Dollar (USD)",
         eur: "Euro (EUR)",
@@ -88,6 +100,7 @@ const translations = {
         sourceCodeLink: "Código Fuente",
         disclaimer: "Descargo de Responsibilidad",
         currencyDataSource: "Fuente de Datos de Divisas:",
+        addToFavsButton: "Añadir al Favoritas",
         try: "Lira turca (TRY)",
         usd: "Dólar estadounidense (USD)",
         eur: "Euro (EUR)",
@@ -299,11 +312,24 @@ function updateSiteLanguage() {
     document.getElementById("source-code-link").textContent = text.sourceCodeLink;
     document.getElementById("disclaimer").textContent = text.disclaimer;
     document.getElementById("currency-data-source").textContent = text.currencyDataSource;
+    document.getElementById("add-to-favs-button").textContent = text.addToFavsButton;
 
     const allCurrencyOptions = document.querySelectorAll("#base option, #quote option");
     allCurrencyOptions.forEach(option => {
     option.textContent = text[option.value];
 });
+}
+
+const favBaseCurrency;
+const favQuoteCurrency;
+
+function addToFavs(baseCurrency, quoteCurrency){
+    favBaseCurrency = baseCurrency;
+    favQuoteCurrency = quoteCurrency;
+    document.getElementById("fav-currency").textContent = `${favBaseCurrency} - ${favQuoteCurrency};`
+    
+    
+    
 }
 
 
@@ -393,8 +419,6 @@ async function getCurrencyData(baseCurrency, quoteCurrency, baseAmount, quoteAmo
         console.log(`Base Currency: ${baseCurrency}, Base Amount: ${baseAmount}, Quote Currency: ${quoteCurrency}, Quote Amount: ${quoteAmount}, Exchange Rate: ${rate}`);
 
         document.getElementById("quote-amount").value = quoteAmount;
-        
-
     }
     catch (error) {
         console.log("An error occured!", error);

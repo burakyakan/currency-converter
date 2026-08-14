@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currency Converter</title>
+    <title>Currency Converter – yakan.dev</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <meta name="author" content="Burak Yakan">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="A currency converter app.">
 </head>
 <body>
     <header>    
@@ -12,6 +16,7 @@
         <a href="https://www.linkedin.com/in/burakyakan/" target="_blank">LinkedIn</a>
         <a href="https://github.com/burakyakan" target="_blank">GitHub</a>
         <a href="https://github.com/burakyakan/currency-converter-app" target="_blank" id="source-code-link">Source Code</a>
+        <button id="dark-mode-btn">Dark Mode</button>
         <select name="lang" id="lang">
             <option value="en">English</option>
             <option value="tr">Türkçe</option>
@@ -25,7 +30,7 @@
             <option value="ru">Русский</option>
             <option value="az">Azərbaycanca</option>
         </select>
-        <button id="dark-mode-btn">Dark Mode</button>
+        
     </header>
     <main>
         <form>
@@ -72,12 +77,10 @@
             <input type="number" name="quote-amount" id="quote-amount" readonly>
             <input type="submit" value="Convert" id="convert-button">
             <button id="swap-button">Swap</button>
+            <button id="add-to-favs-button" style="display: none;">Add to Favourites</button>
             <a href="/disclaimer/index.html" id="disclaimer">Disclaimer</a>
             
             <!--TODO-->
-            <!-- Add Swap Button (!!!) -->
-            <!-- Add Date and Hour Data (!!) -->
-            <!-- Add More Currencies (!!) -->
             <!-- Add Favourite Currencies Function (!) -->
             <!-- Add Dark Mode (!) -->
                
@@ -87,12 +90,13 @@
         <input type="range" name="decimal-slider" id="decimal-slider" value="2" min="2" max="5">
         <output for="decimal-slider" name="decimal-slider-output" id="decimal-slider-output" >2</output>
 
+        <button id="fav-currency" style="display: none;">Test</button>
+
     </main>
     <footer>
-        <p>Burak Yakan © 2026</p>
+        <p>Burak Yakan © 2026 – <a href="https://www.yakan.dev/">yakan.dev</a></p>
         <p id="currency-data-source">Currency Data Source: </p>
         <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">https://frankfurter.dev/</a>
-
     </footer>
     <script src="script.js"></script>
     

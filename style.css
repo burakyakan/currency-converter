@@ -92,15 +92,15 @@ header a:hover {
 #dark-mode-btn {
     padding: 6px 12px;
     border-radius: 6px;
-    border: 1px solid var(--accent);
+    border: 2px solid rgb(40, 40, 40);
     background-color: transparent;
-    color: var(--accent);
+    color: rgb(40, 40, 40);
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 #dark-mode-btn:hover {
-    background-color: var(--accent);
+    background-color: rgb(40, 40, 40);
     color: #ffffff;
 }
 
@@ -243,4 +243,21 @@ footer a {
 
 footer a:hover {
     text-decoration: underline;
+}
+
+
+
+
+#add-to-favs-button {
+    background-color: #E89EB8;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#add-to-favs-button:hover {
+    background-color: var(--border);
 }
