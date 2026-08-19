@@ -320,8 +320,8 @@ function updateSiteLanguage() {
 });
 }
 
-const favBaseCurrency;
-const favQuoteCurrency;
+let favBaseCurrency;
+let favQuoteCurrency;
 
 function addToFavs(baseCurrency, quoteCurrency){
     favBaseCurrency = baseCurrency;
