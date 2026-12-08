@@ -16,7 +16,6 @@
         <a href="https://www.linkedin.com/in/burakyakan/" target="_blank">LinkedIn</a>
         <a href="https://github.com/burakyakan" target="_blank">GitHub</a>
         <a href="https://github.com/burakyakan/currency-converter-app" target="_blank" id="source-code-link">Source Code</a>
-        <button id="dark-mode-btn">Dark Mode</button>
         <select name="lang" id="lang">
             <option value="en">English</option>
             <option value="tr">Türkçe</option>
@@ -78,12 +77,7 @@
             <input type="submit" value="Convert" id="convert-button">
             <button id="swap-button">Swap</button>
             <button id="add-to-favs-button" style="display: none;">Add to Favourites</button>
-            <a href="/disclaimer/index.html" id="disclaimer">Disclaimer</a>
-            
-            <!--TODO-->
-            <!-- Add Favourite Currencies Function (!) -->
-            <!-- Add Dark Mode (!) -->
-               
+            <button type="button" id="disclaimer">Disclaimer</button>
         </form>
 
         <label for="decimal-slider" id="decimal-slider-label">Decimal Count to be Shown</label>
@@ -93,10 +87,21 @@
         <button id="fav-currency" style="display: none;">Test</button>
 
     </main>
+
+    <dialog id="disclaimer-dialog" aria-labelledby="disclaimer-dialog-title">
+        <div class="disclaimer-dialog-header">
+            <h2 id="disclaimer-dialog-title">Disclaimer</h2>
+            <button type="button" id="close-disclaimer" aria-label="Close disclaimer">&times;</button>
+        </div>
+        <p id="disclaimer-text">The exchange rates displayed on this website are gathered from external sources and are provided for informational purposes only. We do not guarantee the accuracy or real-time updates of these rates. Our website assumes no liability for any financial losses or damages resulting from the use of this information; all financial risks belong entirely to the user. Always verify the rates with official sources before making any financial decisions or transactions.</p>
+    </dialog>
+
     <footer>
-        <p>Burak Yakan © 2026 – <a href="https://www.yakan.dev/">yakan.dev</a></p>
-        <p id="currency-data-source">Currency Data Source: </p>
-        <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">https://frankfurter.dev/</a>
+        <p>© <span id="year"></span> Burak Yakan – <a href="https://www.yakan.dev/" target="_blank" rel="noopener noreferrer">yakan.dev</a></p>
+        <div class="currency-source-container">
+          <p id="currency-data-source">Currency Data Source: </p>
+          <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">https://frankfurter.dev/</a>
+        </div>
     </footer>
     <script src="script.js"></script>
     
