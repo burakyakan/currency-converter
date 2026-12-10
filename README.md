@@ -1,4 +1,4 @@
-# Currency Converter
+# 💱 Currency Converter
 
 A clean, multilingual currency converter web application built with vanilla HTML, CSS, and JavaScript. Powered by the Frankfurter API for up-to-date foreign exchange rates across 15 major global currencies.
 
