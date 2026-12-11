@@ -16,8 +16,6 @@ const disclaimerButton = document.getElementById("disclaimer");
 const disclaimerDialog = document.getElementById("disclaimer-dialog");
 const closeDisclaimerButton = document.getElementById("close-disclaimer");
 
-const addToFavsButton = document.getElementsByClassName("add-to-favs-button");
-
 document.getElementById("year").textContent = new Date().getFullYear();
 
 let langCode = 'tr-TR';
@@ -38,7 +36,6 @@ const translations = {
     disclaimer: "Sorumluluk Reddi Beyanı",
     disclaimerText: "Bu web sitesinde gösterilen döviz kurları harici kaynaklardan alınmaktadır ve yalnızca bilgilendirme amaçlı sunulmaktadır. Bu kurların doğruluğunu veya gerçek zamanlı güncelliğini garanti etmiyoruz. Web sitemiz, bu bilgilerin kullanımından kaynaklanabilecek hiçbir mali kayıp veya zarardan sorumlu değildir; tüm finansal riskler tamamen kullanıcıya aittir. Herhangi bir finansal karar vermeden veya işlem yapmadan önce kurları her zaman resmi kaynaklardan doğrulayın.",
     currencyDataSource: "Kur Verisi Kaynağı:",
-    addToFavsButton: "Favorilere Ekle",
     try: "Türk Lirası (TRY)",
     usd: "Amerikan Doları (USD)",
     eur: "Euro (EUR)",
@@ -69,7 +66,6 @@ const translations = {
     disclaimer: "Disclaimer",
     disclaimerText: "The exchange rates displayed on this website are gathered from external sources and are provided for informational purposes only. We do not guarantee the accuracy or real-time updates of these rates. Our website assumes no liability for any financial losses or damages resulting from the use of this information; all financial risks belong entirely to the user. Always verify the rates with official sources before making any financial decisions or transactions.",
     currencyDataSource: "Currency Data Source:",
-    addToFavsButton: "Add to Favourites",
     try: "Turkish Lira (TRY)",
     usd: "United States Dollar (USD)",
     eur: "Euro (EUR)",
@@ -100,7 +96,6 @@ const translations = {
     disclaimer: "Descargo de Responsibilidad",
     disclaimerText: "Los tipos de cambio que se muestran en este sitio web se obtienen de fuentes externas y se proporcionan únicamente con fines informativos. No garantizamos la exactitud ni la actualización en tiempo real de estos tipos de cambio. Nuestro sitio web no asume ninguna responsabilidad por cualquier pérdida o daño financiero resultante del uso de esta información; todos los riesgos financieros pertenecen exclusivamente al usuario. Verifique siempre los tipos de cambio con fuentes oficiales antes de tomar cualquier decisión o realizar cualquier transacción financiera.",
     currencyDataSource: "Fuente de Datos de Divisas:",
-    addToFavsButton: "Añadir al Favoritas",
     try: "Lira turca (TRY)",
     usd: "Dólar estadounidense (USD)",
     eur: "Euro (EUR)",
@@ -362,6 +357,8 @@ const translations = {
 function updateSiteLanguage() {
   const selectedLang = lang.value;
   const text = translations[selectedLang];
+  document.documentElement.lang = selectedLang;
+  document.title = `${text.title} – yakan.dev`;
 
   document.getElementById("main-title").textContent = text.title;
   document.getElementById("base-label").textContent = text.baseLabel;
@@ -376,21 +373,11 @@ function updateSiteLanguage() {
   document.getElementById("disclaimer-dialog-title").textContent = text.disclaimer;
   document.getElementById("disclaimer-text").textContent = text.disclaimerText;
   document.getElementById("currency-data-source").textContent = text.currencyDataSource;
-  document.getElementById("add-to-favs-button").textContent = text.addToFavsButton;
 
   const allCurrencyOptions = document.querySelectorAll("#base option, #quote option");
   allCurrencyOptions.forEach(option => {
     option.textContent = text[option.value] || translations.en[option.value];
   });
-}
-
-let favBaseCurrency;
-let favQuoteCurrency;
-
-function addToFavs(baseCurrency, quoteCurrency) {
-  favBaseCurrency = baseCurrency;
-  favQuoteCurrency = quoteCurrency;
-  document.getElementById("fav-currency").textContent = `${favBaseCurrency} - ${favQuoteCurrency};`
 }
 
 function changeDateLanguage() {

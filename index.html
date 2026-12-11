@@ -4,19 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Currency Converter – yakan.dev</title>
+    <link rel="icon" href="favicon.ico?v1" sizes="any">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="canonical" href="https://currency.yakan.dev/">
     <meta name="author" content="Burak Yakan">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="A currency converter app.">
+    <meta name="description" content="Convert global currencies instantly with real-time exchange rates, adjustable decimal precision, and multi-language support across 11 languages.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://currency.yakan.dev/">
+    <meta property="og:site_name" content="yakan.dev">
+    <meta property="og:title" content="Currency Converter – Real-Time Exchange Rates | yakan.dev">
+    <meta property="og:description" content="Convert global currencies instantly with real-time exchange rates, adjustable decimal precision, and multi-language support across 11 languages.">
+    <meta property="og:image" content="https://currency.yakan.dev/og-image.png">
+    <meta property="og:image:alt" content="Currency Converter web application interface">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <header>    
-        <h1><a href="index.html" id="main-title">Currency Converter</a></h1>
-        <a href="https://www.linkedin.com/in/burakyakan/" target="_blank">LinkedIn</a>
-        <a href="https://github.com/burakyakan" target="_blank">GitHub</a>
-        <a href="https://github.com/burakyakan/currency-converter-app" target="_blank" id="source-code-link">Source Code</a>
-        <select name="lang" id="lang">
+        <h1><a href="/" id="main-title">Currency Converter</a></h1>
+        <a href="https://www.linkedin.com/in/burakyakan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/burakyakan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/burakyakan/currency-converter-app" target="_blank" id="source-code-link" rel="noopener noreferrer">Source Code</a>
+        <select name="lang" id="lang" aria-label="Select language">
             <option value="en">English</option>
             <option value="tr">Türkçe</option>
             <option value="es">Español</option>
@@ -33,7 +44,7 @@
     </header>
     <main>
         <form>
-            <p id="date-and-hour"></p>
+            <p id="date-and-hour" aria-live="polite"></p>
             <label for="base" id="base-label">Base Currency</label>
             <select name="base" id="base">
                 <option value="try">Turkish Lira (TRY)</option>
@@ -73,18 +84,15 @@
             <label for="base-amount" id="base-amount-label">Base Currency Amount</label>
             <input type="number" name="base-amount" id="base-amount" min="0" value="1">
             <label for="quote-amount" id="quote-amount-label">Quote Currency Amount</label>
-            <input type="number" name="quote-amount" id="quote-amount" readonly>
+            <input type="number" name="quote-amount" id="quote-amount" readonly aria-live="polite">
             <input type="submit" value="Convert" id="convert-button">
-            <button id="swap-button">Swap</button>
-            <button id="add-to-favs-button" style="display: none;">Add to Favourites</button>
+            <button type="button" id="swap-button" aria-label="Swap base and quote currencies">Swap</button>
             <button type="button" id="disclaimer">Disclaimer</button>
         </form>
 
         <label for="decimal-slider" id="decimal-slider-label">Decimal Count to be Shown</label>
         <input type="range" name="decimal-slider" id="decimal-slider" value="2" min="2" max="5">
-        <output for="decimal-slider" name="decimal-slider-output" id="decimal-slider-output" >2</output>
-
-        <button id="fav-currency" style="display: none;">Test</button>
+        <output for="decimal-slider" name="decimal-slider-output" id="decimal-slider-output" aria-live="polite">2</output>
 
     </main>
 

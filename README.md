@@ -16,22 +16,24 @@ A clean, multilingual currency converter web application built with vanilla HTML
 
 ## 🛠️ Tech Stack
 
-- **Core:** HTML5, CSS3, Vanilla JavaScript (ES6+)
+- **Core:** HTML, CSS, JavaScript
 - **API:** [Frankfurter Exchange Rate API (v2)](https://frankfurter.dev/)
 - **Deployment:** Vercel
 
 ## 📁 Project Structure
 
 ```text
-currency-converter-app/
+currency-converter/
 ├── favicon.ico               # Application favicon
 ├── index.html                # Semantic HTML markup, currency selectors, and disclaimer modal
 ├── LICENSE                   # MIT License file
+├── og-image.png              # Social media Open Graph preview image
 ├── preview.png               # A preview image of the app for GitHub
 ├── README.md                 # Project documentation
+├── robots.txt                # Search engine crawler instructions
 ├── script.js                 # API fetching, currency conversion, i18n dictionary, and DOM logic
-├── style.css                 # Layout, form styling, and responsive design rules
-└── vercel.json               # Vercel deployment and routing configuration
+├── sitemap.xml               # XML sitemap for search engine indexing
+└── style.css                 # Layout, form styling, and responsive design rules
 ```
 
 ## 🚀 Getting Started
