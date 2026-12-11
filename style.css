@@ -2,7 +2,7 @@
     --bg-primary: #f8fafc;
     --bg-card: #ffffff;
     --text-primary: #1e293b;
-    --text-secondary: #64748b;
+    --text-secondary: #475569;
     --accent: #2563eb;
     --accent-hover: #1d4ed8;
     --border: #e2e8f0;
@@ -136,7 +136,7 @@ select:focus, input:focus {
 
 input[readonly] {
     background-color: var(--border);
-    opacity: 0.7;
+    opacity: 0.8;
     cursor: not-allowed;
 }
 
