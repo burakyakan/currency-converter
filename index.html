@@ -100,12 +100,12 @@
           <option value="sar">Saudi Arabian Riyal (SAR)</option>
         </select>
         <label for="base-amount" id="base-amount-label">Base Currency Amount</label>
-        <input type="number" name="base-amount" id="base-amount" min="0" value="1">
+        <input type="number" name="base-amount" id="base-amount" min="0" value="1" autocomplete="off" inputmode="decimal" step="any">
         <label for="quote-amount" id="quote-amount-label">Quote Currency Amount</label>
         <input type="number" name="quote-amount" id="quote-amount" readonly aria-live="polite">
         <input type="submit" value="Convert" id="convert-button">
         <button type="button" id="swap-button" aria-label="Swap base and quote currencies">Swap</button>
-        <button type="button" id="disclaimer">Disclaimer</button>
+        <button type="button" id="disclaimer-button">Disclaimer</button>
       </form>
 
       <label for="decimal-slider" id="decimal-slider-label">Decimal Count to be Shown</label>

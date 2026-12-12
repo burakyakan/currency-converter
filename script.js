@@ -12,7 +12,7 @@ const dateAndHour = document.getElementById("date-and-hour");
 
 const lang = document.getElementById("lang");
 
-const disclaimerButton = document.getElementById("disclaimer");
+const disclaimerButton = document.getElementById("disclaimer-button");
 const disclaimerDialog = document.getElementById("disclaimer-dialog");
 const closeDisclaimerButton = document.getElementById("close-disclaimer");
 
@@ -144,7 +144,7 @@ const translations = {
   },
   de: {
     title: "Währungsrechner",
-    baseLabel: "Basiskährung",
+    baseLabel: "Basiswährung",
     quoteLabel: "Zielwährung",
     baseAmountLabel: "Betrag der Basiswährung",
     quoteAmountLabel: "Betrag der Zielwährung",
@@ -365,11 +365,11 @@ function updateSiteLanguage() {
   document.getElementById("quote-label").textContent = text.quoteLabel;
   document.getElementById("base-amount-label").textContent = text.baseAmountLabel;
   document.getElementById("quote-amount-label").textContent = text.quoteAmountLabel;
-  document.getElementById("convert-button").value = text.convertBtn;
-  document.getElementById("swap-button").textContent = text.swapBtn;
+  convertButton.value = text.convertBtn;
+  swapButton.textContent = text.swapBtn;
   document.getElementById("decimal-slider-label").textContent = text.sliderLabel;
   document.getElementById("source-code-link").textContent = text.sourceCodeLink;
-  document.getElementById("disclaimer").textContent = text.disclaimer;
+  disclaimerButton.textContent = text.disclaimer;
   document.getElementById("disclaimer-dialog-title").textContent = text.disclaimer;
   document.getElementById("disclaimer-text").textContent = text.disclaimerText;
   document.getElementById("currency-data-source").textContent = text.currencyDataSource;
@@ -419,11 +419,12 @@ function changeDateLanguage() {
 
 swapButton.addEventListener("click", (e) => {
   e.preventDefault();
-  let x = baseCurrency.value;
-  let y = quoteCurrency.value;
-  quoteCurrency.value = x;
-  baseCurrency.value = y;
-  quoteAmount.value = null;
+
+  const temp = baseCurrency.value;
+  baseCurrency.value = quoteCurrency.value;
+  quoteCurrency.value = temp;
+
+  quoteAmount.value = "";
 });
 
 decimalSlider.addEventListener("input", (e) => {
@@ -433,17 +434,21 @@ decimalSlider.addEventListener("input", (e) => {
 
 convertButton.addEventListener("click", (e) => {
   e.preventDefault();
-  console.log("Converting...");
-  document.getElementById("quote-amount").value = null;
-  getCurrencyData(baseCurrency.value, quoteCurrency.value, baseAmount.value, quoteAmount.value);
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    baseAmount.blur();
+  } else {
+    baseAmount.focus();
+  } 
+  quoteAmount.value = "";
+  getCurrencyData(baseCurrency.value, quoteCurrency.value, baseAmount.value);
   changeDateLanguage();
-  dateAndHour.innerHTML = formattedTime;
+  dateAndHour.textContent = formattedTime;
 });
 
 lang.addEventListener("change", () => {
   updateSiteLanguage();
   changeDateLanguage();
-  dateAndHour.innerHTML = formattedTime;
+  dateAndHour.textContent = formattedTime;
 });
 
 
@@ -456,17 +461,25 @@ closeDisclaimerButton.addEventListener("click", () => {
 });
 
 
-async function getCurrencyData(baseCurrency, quoteCurrency, baseAmount, quoteAmount, decimalCount) {
+async function getCurrencyData(baseCurrency, quoteCurrency, baseAmount) {
   try {
+    if (baseCurrency === quoteCurrency) {
+      quoteAmount.value = +(+baseAmount).toFixed(Number(decimalSliderOutput.value));
+      return;
+    }
+
     const currencyUrl = `https://api.frankfurter.dev/v2/rate/${baseCurrency}/${quoteCurrency}`;
     const currencyResponse = await fetch(currencyUrl);
+
+    if (!currencyResponse.ok) {
+      throw new Error(`HTTP error: ${currencyResponse.status}`);
+    }
+
     const currencyData = await currencyResponse.json();
     const { rate } = currencyData;
-    quoteAmount = +(baseAmount * rate).toFixed(Number(decimalSliderOutput.value));
-    console.log(`Base Currency: ${baseCurrency}, Base Amount: ${baseAmount}, Quote Currency: ${quoteCurrency}, Quote Amount: ${quoteAmount}, Exchange Rate: ${rate}`);
-    document.getElementById("quote-amount").value = quoteAmount;
+    quoteAmount.value = +(baseAmount * rate).toFixed(Number(decimalSliderOutput.value));
   }
   catch (error) {
-    console.log("An error occured!", error);
+    console.error("An error occurred!", error);
   }
 }

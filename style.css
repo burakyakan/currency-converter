@@ -170,7 +170,7 @@ input[readonly] {
     background-color: var(--border);
 }
 
-#disclaimer {
+#disclaimer-button {
     align-self: center;
     background: none;
     border: none;
@@ -182,7 +182,7 @@ input[readonly] {
     cursor: pointer;
 }
 
-#disclaimer:hover {
+#disclaimer-button:hover {
     text-decoration: underline;
 }
 
