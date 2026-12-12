@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Currency Converter – yakan.dev</title>
@@ -20,98 +20,114 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-</head>
-<body>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Currency Converter",
+      "url": "https://currency.yakan.dev/",
+      "description": "Convert global currencies instantly with real-time exchange rates, custom decimal precision, and 11 languages.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "author": {
+        "@type": "Person",
+        "name": "Burak Yakan",
+        "url": "https://yakan.dev"
+      }
+    }
+  </script>
+
+  </head>
+  <body>
     <header>    
-        <h1><a href="/" id="main-title">Currency Converter</a></h1>
-        <a href="https://www.linkedin.com/in/burakyakan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/burakyakan" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/burakyakan/currency-converter-app" target="_blank" id="source-code-link" rel="noopener noreferrer">Source Code</a>
-        <select name="lang" id="lang" aria-label="Select language">
-            <option value="en">English</option>
-            <option value="tr">Türkçe</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-            <option value="it">Italiano</option>
-            <option value="pt">Português</option>
-            <option value="nl">Nederlands</option>
-            <option value="pl">Polski</option>
-            <option value="ru">Русский</option>
-            <option value="az">Azərbaycanca</option>
+      <h1><a href="/" id="main-title">Currency Converter</a></h1>
+      <a href="https://www.linkedin.com/in/burakyakan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/burakyakan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/burakyakan/currency-converter-app" target="_blank" id="source-code-link" rel="noopener noreferrer">Source Code</a>
+      <select name="lang" id="lang" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="nl">Nederlands</option>
+          <option value="pl">Polski</option>
+          <option value="ru">Русский</option>
+          <option value="az">Azərbaycanca</option>
+      </select>
+      
+  </header>
+  <main>
+      <form>
+        <p id="date-and-hour" aria-live="polite"></p>
+        <label for="base" id="base-label">Base Currency</label>
+        <select name="base" id="base">
+          <option value="try">Turkish Lira (TRY)</option>
+          <option value="usd">United States Dollar (USD)</option>
+          <option value="eur">Euro (EUR)</option>
+          <option value="gbp">Great Britain Pound (GBP)</option>
+          <option value="chf">Swiss Franc (CHF)</option>
+          <option value="jpy">Japanese Yen (JPY)</option>
+          <option value="cad">Canadian Dollar (CAD)</option>
+          <option value="aud">Australian Dollar (AUD)</option>
+          <option value="cny">Chinese Yuan (CNY)</option>
+          <option value="hkd">Hong Kong Dollar (HKD)</option>
+          <option value="sgd">Singapore Dollar (SGD)</option>
+          <option value="inr">Indian Rupee (INR)</option>
+          <option value="mxn">Mexican Peso (MXN)</option>
+          <option value="brl">Brazilian Real (BRL)</option>
+          <option value="sar">Saudi Arabian Riyal (SAR)</option>
         </select>
-        
-    </header>
-    <main>
-        <form>
-            <p id="date-and-hour" aria-live="polite"></p>
-            <label for="base" id="base-label">Base Currency</label>
-            <select name="base" id="base">
-                <option value="try">Turkish Lira (TRY)</option>
-                <option value="usd">United States Dollar (USD)</option>
-                <option value="eur">Euro (EUR)</option>
-                <option value="gbp">Great Britain Pound (GBP)</option>
-                <option value="chf">Swiss Franc (CHF)</option>
-                <option value="jpy">Japanese Yen (JPY)</option>
-                <option value="cad">Canadian Dollar (CAD)</option>
-                <option value="aud">Australian Dollar (AUD)</option>
-                <option value="cny">Chinese Yuan (CNY)</option>
-                <option value="hkd">Hong Kong Dollar (HKD)</option>
-                <option value="sgd">Singapore Dollar (SGD)</option>
-                <option value="inr">Indian Rupee (INR)</option>
-                <option value="mxn">Mexican Peso (MXN)</option>
-                <option value="brl">Brazilian Real (BRL)</option>
-                <option value="sar">Saudi Arabian Riyal (SAR)</option>
-            </select>
-            <label for="quote" id="quote-label">Convert Currency</label>
-            <select name="quote" id="quote">
-                <option value="try">Turkish Lira (TRY)</option>
-                <option value="usd">United States Dollar (USD)</option>
-                <option value="eur">Euro (EUR)</option>
-                <option value="gbp">Great Britain Pound (GBP)</option>
-                <option value="chf">Swiss Franc (CHF)</option>
-                <option value="jpy">Japanese Yen (JPY)</option>
-                <option value="cad">Canadian Dollar (CAD)</option>
-                <option value="aud">Australian Dollar (AUD)</option>
-                <option value="cny">Chinese Yuan (CNY)</option>
-                <option value="hkd">Hong Kong Dollar (HKD)</option>
-                <option value="sgd">Singapore Dollar (SGD)</option>
-                <option value="inr">Indian Rupee (INR)</option>
-                <option value="mxn">Mexican Peso (MXN)</option>
-                <option value="brl">Brazilian Real (BRL)</option>
-                <option value="sar">Saudi Arabian Riyal (SAR)</option>
-            </select>
-            <label for="base-amount" id="base-amount-label">Base Currency Amount</label>
-            <input type="number" name="base-amount" id="base-amount" min="0" value="1">
-            <label for="quote-amount" id="quote-amount-label">Quote Currency Amount</label>
-            <input type="number" name="quote-amount" id="quote-amount" readonly aria-live="polite">
-            <input type="submit" value="Convert" id="convert-button">
-            <button type="button" id="swap-button" aria-label="Swap base and quote currencies">Swap</button>
-            <button type="button" id="disclaimer">Disclaimer</button>
-        </form>
+        <label for="quote" id="quote-label">Convert Currency</label>
+        <select name="quote" id="quote">
+          <option value="try">Turkish Lira (TRY)</option>
+          <option value="usd">United States Dollar (USD)</option>
+          <option value="eur">Euro (EUR)</option>
+          <option value="gbp">Great Britain Pound (GBP)</option>
+          <option value="chf">Swiss Franc (CHF)</option>
+          <option value="jpy">Japanese Yen (JPY)</option>
+          <option value="cad">Canadian Dollar (CAD)</option>
+          <option value="aud">Australian Dollar (AUD)</option>
+          <option value="cny">Chinese Yuan (CNY)</option>
+          <option value="hkd">Hong Kong Dollar (HKD)</option>
+          <option value="sgd">Singapore Dollar (SGD)</option>
+          <option value="inr">Indian Rupee (INR)</option>
+          <option value="mxn">Mexican Peso (MXN)</option>
+          <option value="brl">Brazilian Real (BRL)</option>
+          <option value="sar">Saudi Arabian Riyal (SAR)</option>
+        </select>
+        <label for="base-amount" id="base-amount-label">Base Currency Amount</label>
+        <input type="number" name="base-amount" id="base-amount" min="0" value="1">
+        <label for="quote-amount" id="quote-amount-label">Quote Currency Amount</label>
+        <input type="number" name="quote-amount" id="quote-amount" readonly aria-live="polite">
+        <input type="submit" value="Convert" id="convert-button">
+        <button type="button" id="swap-button" aria-label="Swap base and quote currencies">Swap</button>
+        <button type="button" id="disclaimer">Disclaimer</button>
+      </form>
 
-        <label for="decimal-slider" id="decimal-slider-label">Decimal Count to be Shown</label>
-        <input type="range" name="decimal-slider" id="decimal-slider" value="2" min="2" max="5">
-        <output for="decimal-slider" name="decimal-slider-output" id="decimal-slider-output" aria-live="polite">2</output>
-
+      <label for="decimal-slider" id="decimal-slider-label">Decimal Count to be Shown</label>
+      <input type="range" name="decimal-slider" id="decimal-slider" value="2" min="2" max="5">
+      <output for="decimal-slider" name="decimal-slider-output" id="decimal-slider-output" aria-live="polite">2</output>
     </main>
 
     <dialog id="disclaimer-dialog" aria-labelledby="disclaimer-dialog-title">
-        <div class="disclaimer-dialog-header">
-            <h2 id="disclaimer-dialog-title">Disclaimer</h2>
-            <button type="button" id="close-disclaimer" aria-label="Close disclaimer">&times;</button>
-        </div>
-        <p id="disclaimer-text">The exchange rates displayed on this website are gathered from external sources and are provided for informational purposes only. We do not guarantee the accuracy or real-time updates of these rates. Our website assumes no liability for any financial losses or damages resulting from the use of this information; all financial risks belong entirely to the user. Always verify the rates with official sources before making any financial decisions or transactions.</p>
+      <div class="disclaimer-dialog-header">
+        <h2 id="disclaimer-dialog-title">Disclaimer</h2>
+        <button type="button" id="close-disclaimer" aria-label="Close disclaimer">&times;</button>
+      </div>
+      <p id="disclaimer-text">The exchange rates displayed on this website are gathered from external sources and are provided for informational purposes only. We do not guarantee the accuracy or real-time updates of these rates. Our website assumes no liability for any financial losses or damages resulting from the use of this information; all financial risks belong entirely to the user. Always verify the rates with official sources before making any financial decisions or transactions.</p>
     </dialog>
 
     <footer>
-        <p>© <span id="year"></span> Burak Yakan – <a href="https://www.yakan.dev/" target="_blank" rel="noopener noreferrer">yakan.dev</a></p>
-        <div class="currency-source-container">
-          <p id="currency-data-source">Currency Data Source: </p>
-          <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">https://frankfurter.dev/</a>
-        </div>
+      <p>© <span id="year"></span> Burak Yakan – <a href="https://www.yakan.dev/" target="_blank" rel="noopener noreferrer">yakan.dev</a></p>
+      <div class="currency-source-container">
+        <p id="currency-data-source">Currency Data Source: </p>
+        <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">https://frankfurter.dev/</a>
+      </div>
     </footer>
     <script src="script.js"></script>
-    
-</body>
+  </body>
 </html>
