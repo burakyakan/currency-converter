@@ -14,6 +14,8 @@ A clean, multilingual currency converter web application built with vanilla HTML
 - **Quick Currency Swap:** One-click swap button to reverse base and quote currencies while resetting stale output values.
 - **Native Disclaimer Modal:** Uses the semantic HTML `<dialog>` element to display financial data disclaimers in the selected language.
 
+* **Technical SEO & Social Previews:** Configured with semantic HTML, canonical tags, Open Graph metadata, and an XML sitemap for search engine indexing and rich link previews.
+
 ## 🛠️ Tech Stack
 
 - **Core:** HTML, CSS, JavaScript
@@ -46,7 +48,7 @@ currency-converter/
    ```
 2. **Run locally**
 
-   Open `index.html` directly in your browser or serve the folder with a local development server (such as VS Code Live Server):
+   Open `index.html` with a local development server (such as VS Code Live Server) or run:
 
    ```bash
    npx serve .
