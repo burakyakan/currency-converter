@@ -481,5 +481,6 @@ async function getCurrencyData(baseCurrency, quoteCurrency, baseAmount) {
   }
   catch (error) {
     console.error("An error occurred!", error);
+    dateAndHour.textContent = "Something went wrong. Please try again.";
   }
 }
