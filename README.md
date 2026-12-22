@@ -26,7 +26,11 @@ A clean, multilingual currency converter web application built with vanilla HTML
 
 ```text
 currency-converter/
+├── 404.html                  # Custom 404 error page
+├── apple-touch-icon.png      # iOS home screen icon
 ├── favicon.ico               # Application favicon
+├── icon-192.png              # PWA icon (192x192)
+├── icon-512.png              # PWA icon (512x512)
 ├── index.html                # Semantic HTML markup, currency selectors, and disclaimer modal
 ├── LICENSE                   # MIT License file
 ├── og-image.png              # Social media Open Graph preview image
@@ -34,8 +38,10 @@ currency-converter/
 ├── README.md                 # Project documentation
 ├── robots.txt                # Search engine crawler instructions
 ├── script.js                 # API fetching, currency conversion, i18n dictionary, and DOM logic
+├── site.webmanifest          # Web app manifest for PWA support
 ├── sitemap.xml               # XML sitemap for search engine indexing
-└── style.css                 # Layout, form styling, and responsive design rules
+├── style.css                 # Layout, form styling, and responsive design rules
+└── vercel.json               # Vercel security headers and CSP configuration
 ```
 
 ## 🚀 Getting Started
