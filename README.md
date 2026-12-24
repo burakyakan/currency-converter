@@ -49,8 +49,8 @@ currency-converter/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/burakyakan/currency-converter-app.git
-   cd currency-converter-app
+   git clone https://github.com/burakyakan/currency-converter.git
+   cd currency-converter
    ```
 2. **Run locally**
 
@@ -68,7 +68,7 @@ currency-converter/
 
 - **Personal Portfolio** *(Next.js, TypeScript & Tailwind CSS)* · [GitHub](https://github.com/burakyakan/yakan.dev) | [Live Site](https://yakan.dev/)
 - **Kanban Board** *(React, TypeScript & Tailwind CSS)* · [GitHub](https://github.com/burakyakan/kanban-board) | [Live Site](https://kanban.yakan.dev/)
-- **E-Commerce Storefront** *(React, CSS & JavaScript)* · [GitHub](https://github.com/burakyakan/react-ecommerce-app) | [Live Site](https://biraziburada.yakan.dev/)
+- **E-Commerce Storefront** *(React, CSS & JavaScript)* · [GitHub](https://github.com/burakyakan/ecommerce-storefront) | [Live Site](https://biraziburada.yakan.dev/)
 - **Typing Test** *(HTML, CSS & JavaScript)* · [GitHub](https://github.com/burakyakan/typing-test) | [Live Site](https://typingtest.yakan.dev/)
 - **Weather Forecast** *(HTML, CSS & JavaScript)* · [GitHub](https://github.com/burakyakan/weather-app) | [Live Site](https://weather.yakan.dev/)
 
